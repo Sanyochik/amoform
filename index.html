@@ -1,0 +1,30 @@
+<head>
+	<meta charset="utf-8">
+	<link href ="style/style.css" rel="stylesheet">
+	<script>
+		function validateForm() {
+  			let x = document.forms["myForm"]["email"].value;
+  			let z = document.forms["myForm"]["phone"].value;
+  			if (x != "" || z != "") {
+    			return true;
+  			}else{
+  				alert("Поле Email или номер должно быть заполнено");
+  				return false;
+  			}
+		}
+</script>
+
+</head>
+<form class="decor" action="functions/newlead.php" name="myForm" onsubmit="return validateForm()" method="POST">
+	<div class="form-left-decoration"></div>
+	<div class="form-right-decoration"></div>
+	<div class="circle"></div>
+	<div class="form-inner">
+	<h3>Написать нам</h3>
+	<input type="text" name="name" placeholder="Введите ваше имя" required>
+	<input type="email" name="email" id="email" class="send_email send" placeholder="Введите ваш Email">
+	<input type="number" name="phone" id="number" class="send_number send" placeholder="Введите ваш номер телефона">
+	<textarea placeholder="Комментарий" name="comment" rows="3"></textarea>
+	<input type="submit" value="Отправить">
+</div>
+</form>
